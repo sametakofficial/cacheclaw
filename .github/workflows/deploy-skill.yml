@@ -1,4 +1,4 @@
-name: Deploy
+name: Deploy Skill
 
 on:
   push:
@@ -9,14 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    - name: Deploy to server
+    - name: Deploy skill to server
       uses: appleboy/ssh-action@v1.0.3
       with:
         host: ${{ secrets.SERVER_HOST }}
         username: ${{ secrets.SERVER_USER }}
         key: ${{ secrets.SSH_PRIVATE_KEY }}
         script: |
-          cd ~/cachevoice
+          cd ~/.openclaw/workspace/skills/cacheclaw
           git pull
-          pip install -e .
-          systemctl --user restart cachevoice
